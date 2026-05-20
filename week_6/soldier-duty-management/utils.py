@@ -68,7 +68,7 @@ def is_valid_name(name: str) -> bool:
     Returns:
         bool: True if the name is valid, False otherwise.
     """
-    return bool(name and name.strip())
+    return bool(name.isalpha() and name.strip())
 
 
 def soldier_has_duty(soldier: dict, duty_name: str) -> bool:
