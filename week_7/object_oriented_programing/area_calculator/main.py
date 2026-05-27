@@ -11,5 +11,6 @@ shapes = (
     Square(8), Triangle(5, 7, 5, 4, 6)
     )
 
+
 for shape in shapes:
     print(shape)

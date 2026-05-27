@@ -10,9 +10,9 @@ class Triangle(Rectangle):
         self.side_c = side_c
     
     def get_area(self):
-        return super().get_area() / 2
+        return round((super().get_area() / 2), 2)
     
     def get_perimeter(self):
-        return self.side_a + self.side_b + self.side_c
+        return round((self.side_a + self.side_b + self.side_c), 2)
 
     
