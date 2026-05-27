@@ -12,6 +12,3 @@ class Shape(ABC):
     def get_perimeter():
         pass
 
-    @abstractmethod
-    def __str__():
-        pass
