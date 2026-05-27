@@ -12,8 +12,3 @@ class Rectangle(Shape):
     def get_perimeter(self):
         return round((self.width * 2 +  self.height * 2), 2)
     
-    def __str__(self):
-        return f"Shape: {type(self).__name__}, size: {self.get_area()}, perimeter: {self.get_perimeter()}"
-    
-
-        

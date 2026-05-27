@@ -13,8 +13,3 @@ class Circle(Shape):
     
     def get_perimeter(self):
         return round(((self.radius * math.pi) * 2), 2)
-
-    def __str__(self):
-        return f"Shape: {type(self).__name__}, size: {self.get_area()}, perimeter: {self.get_perimeter()}"
-
-

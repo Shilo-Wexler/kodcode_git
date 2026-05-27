@@ -14,3 +14,11 @@ shapes = (
 
 for shape in shapes:
     print(shape)
+
+
+shape1 = Circle(6)
+shape2 = Square(8)
+print(shape1 == shape2)
+print(shape1 > shape2)
+print(shape1 < shape2)
+print(shape1 + shape2)
