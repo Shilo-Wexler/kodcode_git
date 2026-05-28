@@ -1,11 +1,11 @@
-
 import math
 
 from shape import Shape
 
 
 class Circle(Shape):
-    def __init__(self, radius):
+    def __init__(self, id, radius):
+        super().__init__(id)
         self.radius = radius
     
     def get_area(self):

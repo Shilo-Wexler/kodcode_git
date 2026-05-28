@@ -2,7 +2,8 @@ from shape import Shape
 
 
 class Rectangle(Shape):
-    def __init__(self, width, height):
+    def __init__(self, id, width, height):
+        super().__init__(id)
         self.width = width
         self.height = height
     
