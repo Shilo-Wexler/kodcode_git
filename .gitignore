@@ -80,4 +80,6 @@ dmypy.json
 # VS Code temp
 tempCodeRunnerFile.py
 __pycache__/
-*.json
+*.json.venv
+.venv/
+.venv/
