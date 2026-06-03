@@ -1,8 +1,11 @@
 from datetime import datetime
 import logging
 import json
+import os
 
 from shape import Shape
+
+
 
 
 IDS_FILE = 'id.txt'
@@ -35,7 +38,8 @@ class ShapeManager:
         self.shapes = []
         self.load_from_json()
 
-    def create_shape(self, shape) -> None:
+
+    def create_shape(self, shape: Shape) -> None:
         self.shapes.append(shape)
         self.save_to_json()
         logger.info(f"Shape created successfully with ID: {shape.id}")
@@ -43,7 +47,8 @@ class ShapeManager:
 
     def get_all_shapes(self) -> list:
         return [str(shape) for shape in self.shapes]
-    
+
+
     def update_shape(self, shape_id, new_data) -> None:
         try:
             shape = self.find_shape_by_id(shape_id)
@@ -52,7 +57,7 @@ class ShapeManager:
                     raise KeyError(f"Error: Field '{key}' does not exist in {shape.shape_type}")
                 
                 setattr(shape, key, value)
-                
+
             self.save_to_json()
             logger.info(f"Shape with ID {shape_id} was updated.")
         except KeyError as e:
@@ -62,23 +67,29 @@ class ShapeManager:
             logger.error(f"Validation error during update: {e}")
             raise
 
+
     def find_shape_by_id(self, shape_id) -> Shape:
         for shape in self.shapes:
             if shape.id == shape_id:
                 return shape
         raise KeyError("Shape not found")
 
+
     def save_to_json(self) -> None:
+        self.load_from_json
         with open(SHAPES_FILE, 'w', encoding='utf-8') as f:
             shapes = [s.to_dict() for s in self.shapes]
             json.dump(shapes, f, indent=4)
+
 
     def load_from_json(self, filename = SHAPES_FILE) -> None:
         try:
             with open (filename, 'r', encoding='utf-8') as f:
                 shapes = json.load(f)
-                self.shapes = [Shape.recreate_shape_from_dict(shape)
-                                for shape in shapes]
+                for s in shapes:
+                    shape = Shape.recreate_shape_from_dict(s)
+                    if shape not in self.shapes:
+                        self.shapes.append(shape)
                 logger.info(f"Loaded {len(self.shapes)} shapes from {filename}")
         except FileNotFoundError:
             self.shapes = []
@@ -86,3 +97,13 @@ class ShapeManager:
         except json.JSONDecodeError as e:
             self.shapes = []
             logger.error(f"Error reading JSON file: {e}")
+
+    
+    def delete_shape(self, shape_id: int) -> None:
+        shape = self.find_shape_by_id(shape_id)
+        self.shapes.remove(shape)
+        self.save_to_json
+
+
+    def get_total_area(self) -> float:
+        return sum(s.get_area() for s in self.shapes)

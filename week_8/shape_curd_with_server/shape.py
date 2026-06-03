@@ -30,7 +30,7 @@ class Shape(ABC):
             
 
     def __str__(self):
-        return f"Shape: {type(self).__name__}, size: {self.get_area()}, perimeter: {self.get_perimeter()}"
+        return f"[{self.id}] Shape: {type(self).__name__}, size: {self.get_area()}, perimeter: {self.get_perimeter()}"
     
     def __eq__(self, other):
         if isinstance(other, Shape):
