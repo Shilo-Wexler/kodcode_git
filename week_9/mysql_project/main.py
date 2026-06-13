@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 import db
 import setup
 
@@ -69,4 +69,16 @@ def add(body: dict):
         db.add_message(body)
     except TypeError as e:
         raise HTTPException(status_code=422, detail=f"{e}")
+
+
+@app.get("/soldiers")
+def soldiers_by_rank(
+    rank: str | None = Query(default=None),
+    sort: str = Query(default='asc')
+        ) -> list:
+    
+    if rank:
+        return {"soldierws": db.get_soldiers_by_rank(rank)}
+    return {"soldierws": db.get_all_soldier()}
+
 

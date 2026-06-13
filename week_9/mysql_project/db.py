@@ -40,12 +40,14 @@ def add_solder (name, rank, unit) -> int:
     return new_id
 
 
-def get_all_soldier() -> list:
+def get_all_soldier(order: str = 'asc') -> list:
+    if order.lower() not in {'asc', 'desc'}:
+        order = 'asc'
     connection = get_connection()
     cursor = connection.cursor()
 
     try:
-        cursor.execute("SELECT * FROM soldiers;")
+        cursor.execute(f"SELECT * FROM soldiers ORDER BY name {order.upper()}")
         return cursor.fetchall()
     finally:
         cursor.close()
@@ -188,3 +190,10 @@ def sort_by_classification(level):
     finally:
         cursor.close()
         connection.close()
+
+
+def get_soldiers_by_rank (rank: str) -> list:
+    with get_connection() as connection:
+        with connection.cursor(dictionary=True) as cursor:
+            cursor.execute("SELECT * FROM soldiers WHERE soldier_rank = %s", (rank, ))
+            return cursor.fetchall()
